@@ -16,8 +16,11 @@ import json
 import math
 import os
 
-INPUT_DIR = "/input"
-OUTPUT_DIR = "/output"
+# The grader mounts the case at /input and collects answers from
+# /output; outside its container it names the same trees through these
+# environment variables instead, so honour them when they are set.
+INPUT_DIR = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+OUTPUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
 
 # OLS coefficients for the public practice snapshots (see README). An
 # independent refit during development landed within a few percent of
